@@ -62,7 +62,8 @@ export default function Nav() {
               className={styles.logoImg}
             />
           </Link>
-          <span className={styles.brandDivider} aria-hidden="true" />
+        </div>
+        <div className={styles.credentials} aria-label="Advisor credentials">
           <img
             src="/images/frc-logo-web.webp"
             alt="Federal Retirement Consultant"
