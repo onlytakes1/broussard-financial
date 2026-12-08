@@ -1,33 +1,35 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import SeminarSignup from '../components/sections/Seminars/SeminarSignup';
+import { retirementIncomeEvent } from '../data/seminars';
 import './RetirementIncomeSeminar.css';
 
 export default function RetirementIncomeSeminar() {
   return <div className="seminar-page">
     <Helmet>
       <title>Retirement Income Seminar | Broussard Financial Services</title>
-      <meta name="description" content="Get notified about Broussard Financial Services' upcoming retirement income seminar with Rene Broussard. Learn how to compare retirement accounts, income options, and beneficiary choices." />
+      <meta name="description" content="Join Rene Broussard online January 27, 2027 at noon Pacific for a free seminar on retirement income, account choices, annuities, and beneficiaries." />
       <link rel="canonical" href="https://www.broussardfinancialservices.com/retirement-income-seminar" />
       <meta property="og:title" content="Retirement Income Seminar | Broussard Financial Services" />
-      <meta property="og:description" content="A free educational seminar on turning retirement savings into income. Presenter: Rene Broussard. Date to be announced." />
+      <meta property="og:description" content="Free virtual retirement income seminar with Rene Broussard, January 27, 2027 at 12:00 p.m. Pacific." />
       <meta property="og:url" content="https://www.broussardfinancialservices.com/retirement-income-seminar" />
       <meta property="og:image" content="https://www.broussardfinancialservices.com/images/retirement-income-seminar.png" />
       <meta name="twitter:card" content="summary_large_image" />
     </Helmet>
     <header className="seminar-hero">
       <div>
-        <span className="seminar-kicker">FREE EDUCATIONAL SEMINAR · DATE TO BE ANNOUNCED</span>
+        <span className="seminar-kicker">FREE VIRTUAL SEMINAR · {retirementIncomeEvent.date.toUpperCase()}</span>
         <h1>From retirement savings to a retirement paycheck.</h1>
         <p>Join Rene Broussard for a clear look at income choices for people age 59½ and older. Compare what your current accounts provide, where an annuity may help create dependable income, and how your beneficiary decisions fit the plan.</p>
-        <a className="seminar-primary-link" href="#seminar-signup">Get notified when the date is set →</a>
-        <p className="seminar-hero-note">The date and format have not been announced. Joining the interest list does not reserve a seat.</p>
+        <a className="seminar-primary-link" href="#seminar-signup">Request your place →</a>
+        <p className="seminar-hero-note">Wednesday, January 27 at 12:00 p.m. Pacific. We’ll email the joining details after confirming your request.</p>
       </div>
       <aside className="seminar-facts" aria-label="Seminar details">
         <span>THE CONVERSATION</span>
         <div><small>Presenter</small><strong>Rene Broussard</strong></div>
         <div><small>For whom</small><strong>Adults 59½ and older, approaching or in retirement</strong></div>
-        <div><small>Date</small><strong>To be announced</strong></div>
+        <div><small>Date and time</small><strong>{retirementIncomeEvent.date}<br />{retirementIncomeEvent.time}</strong></div>
+        <div><small>Format</small><strong>Virtual · joining details sent after confirmation</strong></div>
         <div><small>Cost</small><strong>Free</strong></div>
       </aside>
     </header>
@@ -57,7 +59,7 @@ export default function RetirementIncomeSeminar() {
         </aside>
       </section>
       <section className="seminar-next" aria-labelledby="seminar-next-heading">
-        <div><span className="seminar-kicker">NEXT STEP</span><h2 id="seminar-next-heading">Get the announcement first.</h2><p>We will email the date and event details when they are confirmed. If you would rather talk one-on-one now, you can <Link to="/services/retirement-income">request a retirement income review</Link>.</p></div>
+        <div><span className="seminar-kicker">NEXT STEP</span><h2 id="seminar-next-heading">Join the virtual conversation.</h2><p>Request a place for the January 27 seminar. We’ll email joining details after confirming your request. If you would rather talk one-on-one now, you can <Link to="/book">request a retirement income review</Link>.</p></div>
         <SeminarSignup standalone retirementIncome />
       </section>
       <p className="seminar-disclosure">This seminar is educational. It does not determine whether a rollover, annuity, or trust change is appropriate for any individual. Review costs, access to funds, taxes, plan rules, and contract terms before making a decision.</p>

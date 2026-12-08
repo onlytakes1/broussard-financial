@@ -28,9 +28,10 @@ const LazyTeamPage = lazy(() => import('./pages/TeamPage'));
 const LazyBookingPage = lazy(() => import('./pages/BookingPage'));
 const LazyPrivacy = lazy(() => import('./pages/Privacy'));
 const LazyRetirementIncomeSeminar = lazy(() => import('./pages/RetirementIncomeSeminar'));
+const LazyRetirementGuides = lazy(() => import('./pages/RetirementGuides'));
 
 export default function App({helmetContext={},pages}:{helmetContext?:{helmet?:HelmetServerState};pages?:Record<string,ComponentType>}) {
-  const {FederalPlanning=LazyFederalPlanning,FederalResources=LazyFederalResources,MilitaryRetirement=LazyMilitaryRetirement,TaxPlanning=LazyTaxPlanning,MedicareIrmaa=LazyMedicareIrmaa,EstateChecklist=LazyEstateChecklist,AnnuityEducation=LazyAnnuityEducation,LearningLibrary=LazyLearningLibrary,Home=LazyHome,PlanningTools=LazyPlanningTools,KnowYourPaycheck=LazyKnowYourPaycheck,CDReplacement=LazyCDReplacement,ServicePage=LazyServicePage,TeamPage=LazyTeamPage,BookingPage=LazyBookingPage,Privacy=LazyPrivacy,RetirementIncomeSeminar=LazyRetirementIncomeSeminar}=pages||{};
+  const {FederalPlanning=LazyFederalPlanning,FederalResources=LazyFederalResources,MilitaryRetirement=LazyMilitaryRetirement,TaxPlanning=LazyTaxPlanning,MedicareIrmaa=LazyMedicareIrmaa,EstateChecklist=LazyEstateChecklist,AnnuityEducation=LazyAnnuityEducation,LearningLibrary=LazyLearningLibrary,Home=LazyHome,PlanningTools=LazyPlanningTools,KnowYourPaycheck=LazyKnowYourPaycheck,CDReplacement=LazyCDReplacement,ServicePage=LazyServicePage,TeamPage=LazyTeamPage,BookingPage=LazyBookingPage,Privacy=LazyPrivacy,RetirementIncomeSeminar=LazyRetirementIncomeSeminar,RetirementGuides=LazyRetirementGuides}=pages||{};
   return (
     <HelmetProvider context={helmetContext}>
       <SchemaOrg />
@@ -61,6 +62,7 @@ export default function App({helmetContext={},pages}:{helmetContext?:{helmet?:He
           <Route path="/book" element={<BookingPage />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/retirement-income-seminar" element={<RetirementIncomeSeminar />} />
+          <Route path="/guides/:slug" element={<RetirementGuides />} />
           <Route path="*" element={<NotFound />} />
         </Routes></Suspense>
       </main>

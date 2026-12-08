@@ -45,14 +45,6 @@ const topics = [
   'Upcoming Seminar',
 ];
 
-const contactDetails = [
-  { label: 'Office Address', value: '1420 Kettner Blvd, Suite 321\nSan Diego, CA 92101' },
-  { label: 'Phone', value: '(619) 581-0010' },
-  { label: 'Email', value: 'info@broussardfinancialservices.com' },
-  { label: 'Office Hours', value: 'Monday – Friday: 9:00 AM – 5:00 PM PT\nSaturday & Sunday: Closed\nOffice visits are by appointment only. Appointments outside office hours require prior approval.' },
-  { label: 'Serving', value: 'Clients nationwide\nIn-person meetings by appointment and virtual consultations available' },
-];
-
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -134,38 +126,19 @@ export default function Contact() {
 
   return (
     <section className={styles.contact} id="contact" aria-labelledby="contact-heading">
-      <div className="consultation-explainer"><h2>Request your free consultation</h2><p>Choose any preferred day and time. We’ll assign an available consultant and contact you to confirm the appointment. No document upload is needed.</p></div>
+      <div className="consultation-explainer"><h2 id="contact-heading">Request your free consultation</h2><p>Choose any preferred day and time. We’ll assign an available consultant and contact you to confirm the appointment. No document upload is needed.</p></div>
       <AppointmentRequest />
 
-      <div className={styles.divider} aria-hidden="true">
-        <span>or send us a message</span>
+      <div className={styles.secondary}>
+      <div className={styles.secondaryIntro}>
+        <span className={styles.kicker}>Other questions</span>
+        <h3>Need to ask us something first?</h3>
+        <p>Call <a href="tel:+16195810010">(619) 581-0010</a> or email <a href="mailto:info@broussardfinancialservices.com">info@broussardfinancialservices.com</a>. Our San Diego office is open for visits by appointment only.</p>
       </div>
 
-      <div className={styles.grid}>
-      <div className={styles.left}>
-        <div className={styles.kicker}>Get in Touch</div>
-        <h2 className={styles.leftTitle} id="contact-heading">
-          Let's start a conversation about your financial future
-        </h2>
-        <div className={styles.details}>
-          {contactDetails.map((item) => (
-            <div key={item.label} className={styles.detailItem}>
-              <div className={styles.detailLabel}>{item.label}</div>
-              <div className={styles.detailVal}>
-                {item.label === 'Email' ? <a href="mailto:info@broussardfinancialservices.com">{item.value}</a> : item.value.split('\n').map((line, i) => (
-                  <span key={i}>
-                    {line}
-                    {i < item.value.split('\n').length - 1 && <br />}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
+      <details className={styles.messageDetails}>
+      <summary>Send a general message <span aria-hidden="true">+</span></summary>
       <div className={styles.right}>
-        <h3 className={styles.formTitle}>Send us a message</h3>
         <p className={styles.formSub}>
           Fill out the form below and we'll get back to you within one business day. Please do not include account numbers, Social Security numbers, or sensitive financial documents.
         </p>
@@ -305,6 +278,7 @@ export default function Contact() {
           </form>
         )}
       </div>
+      </details>
       </div>
     </section>
   );

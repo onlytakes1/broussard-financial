@@ -1,6 +1,6 @@
 import SeminarSignup from './SeminarSignup';
 import styles from './Seminars.module.css';
-import { initialSeminars } from '../../../data/seminars';
+import { initialSeminars, retirementIncomeEvent } from '../../../data/seminars';
 import type { Seminar } from '../../../types';
 import { Button } from '../../ui/Button/Button';
 import { Link } from 'react-router-dom';
@@ -47,7 +47,7 @@ export default function Seminars() {
         <h2 className={styles.title} id="seminars-heading">
           Upcoming seminars <em>&amp; events</em>
         </h2>
-        <p className={styles.desc}>Join us for free educational events. Get notified when the next date is announced.</p>
+        <p className={styles.desc}>Join us online for a free retirement income conversation.</p>
       </div>
 
       <div className={styles.grid}>
@@ -60,11 +60,12 @@ export default function Seminars() {
           </div>
         ) : (
           <div className={styles.empty}>
-            <span className={styles.campaignLabel}>FEATURED SEMINAR · DATE TO BE ANNOUNCED</span>
+            <span className={styles.campaignLabel}>FREE VIRTUAL SEMINAR · {retirementIncomeEvent.date.toUpperCase()}</span>
             <h3 className={styles.emptyTitle}>From retirement savings to a retirement paycheck</h3>
             <p className={styles.emptyBody}>Rene Broussard will discuss retirement income choices for adults 59½ and older, including annuity income, account and rollover decisions, and beneficiary and trust coordination.</p>
-            <Link className={styles.campaignLink} to="/retirement-income-seminar">See the seminar and get notified →</Link>
-            <small className={styles.campaignNote}>The date is not set. This is an interest list, not a reservation.</small>
+            <p className={styles.emptyBody}>{retirementIncomeEvent.time} · Online from wherever you are</p>
+            <Link className={styles.campaignLink} to="/retirement-income-seminar">See details and request a place →</Link>
+            <small className={styles.campaignNote}>We’ll email joining details after your request is confirmed.</small>
           </div>
         )}
 
@@ -75,7 +76,7 @@ export default function Seminars() {
               Request a private one-on-one consultation at a time that works for you — in
               person at our office or via video call from anywhere.
             </p>
-            <Button href="/#contact" variant="primary" style={{ width: '100%', textAlign: 'center', display: 'block' }}>
+            <Button href="/book" variant="primary" style={{ width: '100%', textAlign: 'center', display: 'block' }}>
               Request Private Consultation
             </Button>
           </div>
