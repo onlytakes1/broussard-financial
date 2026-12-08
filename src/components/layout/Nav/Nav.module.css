@@ -49,11 +49,33 @@
   object-fit: contain;
 }
 
-.aifCredential { display:flex; flex-direction:column; align-items:center; flex:0 0 80px; }
-.aifBadge { display:block; width:80px; height:auto; object-fit:contain; }
-.aifLabel { color:var(--ink); font-size:10px; font-weight:600; line-height:1.15; text-align:center; }
-@media (min-width:769px) and (max-width:1250px) { .nav {padding-left:20px;padding-right:20px}.brand{gap:10px}.logoImg{height:50px}.frcBadge{height:30px}.aifCredential{flex-basis:65px}.aifBadge{width:65px}.aifLabel{font-size:9px}.links{gap:12px} }
-@media (max-width:768px) { .aifCredential{flex-basis:68px}.aifBadge{width:58px}.aifLabel{font-size:9px} }
+.aifCredential {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 140px;
+}
+
+.aifBadge { display: block; width: 48px; height: auto; object-fit: contain; }
+
+.aifLabel {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+}
+
+@media (min-width: 769px) and (max-width: 1350px) {
+  .nav { padding-left: 20px; padding-right: 20px; }
+  .brand { gap: 10px; }
+  .logoImg { height: 55px; }
+  .frcBadge { height: 32px; }
+  .aifCredential { flex-basis: 130px; gap: 6px; }
+  .aifBadge { width: 44px; }
+  .aifLabel { font-size: 11px; }
+  .links { gap: 12px; }
+}
 
 @media (max-width: 768px) {
   .logoImg {
@@ -68,6 +90,18 @@
   .frcBadge {
     display: none;
   }
+
+  .aifCredential { flex-basis: 130px; gap: 6px; }
+  .aifBadge { width: 42px; }
+  .aifLabel { font-size: 11px; }
+}
+
+@media (max-width: 420px) {
+  .logoImg { height: 42px; }
+  .brand { gap: 8px; }
+  .aifCredential { flex-basis: 115px; gap: 5px; }
+  .aifBadge { width: 36px; }
+  .aifLabel { font-size: 11px; }
 }
 
 .links {
