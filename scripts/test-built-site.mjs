@@ -20,9 +20,11 @@ const financialPlanningHtml=fs.readFileSync('dist/services/financial-planning/in
 assert(financialPlanningHtml.includes('<title>Financial Planning for Retirement in San Diego | Broussard Financial Services</title>'),'financial planning search title must identify the service and location');
 assert(financialPlanningHtml.includes('<h1>Financial planning for your retirement</h1>'),'financial planning page must have a visitor-focused heading');
 assert(financialPlanningHtml.includes('1420 Kettner Blvd, Suite 321'),'local planning page must identify the actual office');
+assert(financialPlanningHtml.includes('You do not need to be a federal employee to work with us.'),'financial planning page must welcome non-federal visitors');
 const homeHtml=fs.readFileSync('dist/index.html','utf8');
 assert(homeHtml.includes('href="/services/financial-planning"'),'homepage must link to financial planning page');
 assert(homeHtml.includes('Request your free consultation')&&homeHtml.includes('<summary>Send a general message'),'homepage must lead with appointment requests and offer messaging second');
+assert(homeHtml.includes('Start with retirement income questions that apply across careers.')&&homeHtml.includes('href="/guides/retirement-paycheck"'),'homepage must lead visitors to general retirement resources');
 assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('/services/financial-planning'),'sitemap must include financial planning page');
 const formSkeleton=fs.readFileSync('dist/__forms.html','utf8');
 assert(formSkeleton.includes('name="contact"')&&formSkeleton.includes('data-netlify="true"'),'contact form must be detectable by Netlify');
@@ -33,6 +35,7 @@ const seminarHtml=fs.readFileSync('dist/retirement-income-seminar/index.html','u
 assert(seminarHtml.includes('Rene Broussard')&&seminarHtml.includes('Wednesday, January 27, 2027')&&seminarHtml.includes('12:00 p.m. Pacific'),'seminar presenter, date and time must be clear');
 assert(seminarHtml.includes('name="seminar-interest"')&&seminarHtml.includes('name="eventDate" value="2027-01-27"')&&seminarHtml.includes('name="eventFormat" value="Virtual"'),'seminar request form must identify the virtual event');
 assert(seminarHtml.includes('Request my place')&&seminarHtml.includes('joining details after confirming your request'),'seminar request must explain the confirmation step');
+assert(seminarHtml.includes('all career backgrounds welcome')&&seminarHtml.includes('401(k), 403(b), TSP'),'seminar must explicitly welcome non-federal attendees');
 const seminarSkeleton=fs.readFileSync('dist/seminar-form.html','utf8');
 assert(['eventDate','eventTime','eventFormat'].every(name=>seminarSkeleton.includes(`name="${name}"`)),'Netlify seminar form must detect the event fields');
 const paycheckHtml=fs.readFileSync('dist/guides/retirement-paycheck/index.html','utf8');

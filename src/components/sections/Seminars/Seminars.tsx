@@ -62,7 +62,7 @@ export default function Seminars() {
           <div className={styles.empty}>
             <span className={styles.campaignLabel}>FREE VIRTUAL SEMINAR · {retirementIncomeEvent.date.toUpperCase()}</span>
             <h3 className={styles.emptyTitle}>From retirement savings to a retirement paycheck</h3>
-            <p className={styles.emptyBody}>Rene Broussard will discuss retirement income choices for adults 59½ and older, including annuity income, account and rollover decisions, and beneficiary and trust coordination.</p>
+            <p className={styles.emptyBody}>Open to adults 59½ and older from federal, private-sector, and self-employed backgrounds. Rene Broussard will discuss annuity income, account and rollover decisions, and beneficiary and trust coordination.</p>
             <p className={styles.emptyBody}>{retirementIncomeEvent.time} · Online from wherever you are</p>
             <Link className={styles.campaignLink} to="/retirement-income-seminar">See details and request a place →</Link>
             <small className={styles.campaignNote}>We’ll email joining details after your request is confirmed.</small>

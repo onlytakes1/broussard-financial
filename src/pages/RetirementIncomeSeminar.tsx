@@ -8,7 +8,7 @@ export default function RetirementIncomeSeminar() {
   return <div className="seminar-page">
     <Helmet>
       <title>Retirement Income Seminar | Broussard Financial Services</title>
-      <meta name="description" content="Join Rene Broussard online January 27, 2027 at noon Pacific for a free seminar on retirement income, account choices, annuities, and beneficiaries." />
+      <meta name="description" content="Join Rene Broussard online January 27, 2027 at noon Pacific for a free retirement income seminar open to federal, private-sector, and self-employed retirees." />
       <link rel="canonical" href="https://www.broussardfinancialservices.com/retirement-income-seminar" />
       <meta property="og:title" content="Retirement Income Seminar | Broussard Financial Services" />
       <meta property="og:description" content="Free virtual retirement income seminar with Rene Broussard, January 27, 2027 at 12:00 p.m. Pacific." />
@@ -20,14 +20,14 @@ export default function RetirementIncomeSeminar() {
       <div>
         <span className="seminar-kicker">FREE VIRTUAL SEMINAR · {retirementIncomeEvent.date.toUpperCase()}</span>
         <h1>From retirement savings to a retirement paycheck.</h1>
-        <p>Join Rene Broussard for a clear look at income choices for people age 59½ and older. Compare what your current accounts provide, where an annuity may help create dependable income, and how your beneficiary decisions fit the plan.</p>
+        <p>Join Rene Broussard for a clear look at income choices for people age 59½ and older. Whether you worked for the federal government, a private employer, or yourself, compare what your current accounts provide, where an annuity may help create dependable income, and how your beneficiary decisions fit the plan.</p>
         <a className="seminar-primary-link" href="#seminar-signup">Request your place →</a>
         <p className="seminar-hero-note">Wednesday, January 27 at 12:00 p.m. Pacific. We’ll email the joining details after confirming your request.</p>
       </div>
       <aside className="seminar-facts" aria-label="Seminar details">
         <span>THE CONVERSATION</span>
         <div><small>Presenter</small><strong>Rene Broussard</strong></div>
-        <div><small>For whom</small><strong>Adults 59½ and older, approaching or in retirement</strong></div>
+        <div><small>For whom</small><strong>Adults 59½ and older · all career backgrounds welcome</strong></div>
         <div><small>Date and time</small><strong>{retirementIncomeEvent.date}<br />{retirementIncomeEvent.time}</strong></div>
         <div><small>Format</small><strong>Virtual · joining details sent after confirmation</strong></div>
         <div><small>Cost</small><strong>Free</strong></div>
@@ -39,7 +39,7 @@ export default function RetirementIncomeSeminar() {
         <h2 id="seminar-learn-heading">The decisions behind dependable income.</h2>
         <div className="seminar-topic-grid">
           <article><span>01</span><h3>Know your income gap</h3><p>Put Social Security, pensions, savings, and essential expenses on one page. See which income is already dependable and which depends on withdrawals or market performance.</p></article>
-          <article><span>02</span><h3>Compare your account choices</h3><p>Review what it means to keep assets in a TSP or workplace plan, use an IRA, or consider a partial rollover. Compare costs, access to funds, tax treatment, and available services before making a move.</p></article>
+          <article><span>02</span><h3>Compare your account choices</h3><p>Review what it means to keep assets in a 401(k), 403(b), TSP, or other workplace plan, use an IRA, or consider a partial rollover. Compare costs, access to funds, tax treatment, and available services before making a move.</p></article>
           <article><span>03</span><h3>Understand annuity income</h3><p>See how an annuity can provide contract-based income and what to ask about insurer strength, income riders, fees, surrender periods, and liquidity. Any illustration depends on an actual product and quote.</p></article>
           <article><span>04</span><h3>Coordinate the legacy</h3><p>Close with beneficiary designations, trust-account questions, and the documents your family may need. We help coordinate trust document preparation through a partner company.</p></article>
         </div>
