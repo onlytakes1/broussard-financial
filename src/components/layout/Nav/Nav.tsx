@@ -71,7 +71,10 @@ export default function Nav() {
             width="106"
             height="40"
           />
-          <img src="/images/aif-logo.png" alt="Accredited Investment Fiduciary (AIF)" title="Rene Broussard — Accredited Investment Fiduciary" className={styles.aifBadge} width="392" height="139" />
+          <div className={styles.aifCredential} title="Rene Broussard — Accredited Investment Fiduciary®">
+            <img src="/images/aif-logo.png" alt="AIF®" className={styles.aifBadge} width="392" height="139" />
+            <span className={styles.aifLabel}>Accredited Investment Fiduciary®</span>
+          </div>
         </div>
 
         <ul id="nav-menu" className={`${styles.links} ${menuOpen ? styles.linksOpen : ''}`} role="list">
