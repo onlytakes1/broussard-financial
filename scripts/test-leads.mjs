@@ -25,6 +25,20 @@ assert.deepEqual(getLeadAttribution(), {
   leadSourcePath: '/book', utmSource: '', utmMedium: 'organic', utmCampaign: '',
 }, 'unapproved source and campaign values are not recorded');
 
+saved.clear();
+window.location.pathname = '/services/federal-retirement';
+window.location.search = '?utm_source=snappy_kraken&utm_medium=email&utm_campaign=fers_review';
+const emailCampaign = {
+  leadSourcePath: '/services/federal-retirement',
+  utmSource: 'snappy_kraken',
+  utmMedium: 'email',
+  utmCampaign: 'fers_review',
+};
+assert.deepEqual(getLeadAttribution(), emailCampaign, 'Snappy Kraken email attribution is accepted');
+window.location.pathname = '/book';
+window.location.search = '';
+assert.deepEqual(getLeadAttribution(), emailCampaign, 'email attribution is retained through to the consultation form');
+
 delete globalThis.window;
 assert.equal(getLeadAttribution().leadSourcePath, '/', 'server rendering does not access the browser');
 console.log('Lead attribution checks passed.');
