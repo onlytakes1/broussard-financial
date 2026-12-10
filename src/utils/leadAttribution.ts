@@ -8,7 +8,7 @@ type LeadAttribution = {
 const key = 'bfs-first-visit';
 const clean = (value: string, length = 80) => value.replace(/[^a-zA-Z0-9 _.-]/g, '').trim().slice(0, length);
 const safePath = (value: string) => /^\/[a-z0-9/-]*$/i.test(value) ? value.slice(0, 100) : '/';
-const sources = new Set(['google', 'facebook', 'instagram', 'youtube', 'linkedin', 'newsletter', 'gbp', 'email', 'event', 'print', 'partner']);
+const sources = new Set(['google', 'facebook', 'instagram', 'youtube', 'linkedin', 'newsletter', 'gbp', 'email', 'event', 'print', 'partner', 'snappy_kraken']);
 const media = new Set(['organic', 'cpc', 'paid', 'email', 'social', 'referral', 'print']);
 const campaigns = new Set(['fers_review', 'income_review', 'trust_review', 'retirement_webinar']);
 export function safeCampaignValue(key: 'utm_source' | 'utm_medium' | 'utm_campaign', raw: string) {
