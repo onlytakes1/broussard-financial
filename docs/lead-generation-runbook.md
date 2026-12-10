@@ -28,6 +28,8 @@ The website's three review offers are the core intake paths. Public calculators 
 
 Use campaign links such as `https://www.broussardfinancialservices.com/services/federal-retirement?utm_source=facebook&utm_medium=organic&utm_campaign=fers_review`. Do not put names, emails, account information, or other private data in URLs.
 
+For Snappy Kraken emails promoting the federal retirement review, use `https://www.broussardfinancialservices.com/services/federal-retirement?utm_source=snappy_kraken&utm_medium=email&utm_campaign=fers_review`. Check that click tracking preserves the campaign tags on the destination URL.
+
 The site currently recognizes these campaign codes: `fers_review`, `income_review`, `trust_review`, and `retirement_webinar`. Add new codes to the website's allowlist before using them, so arbitrary URL text cannot enter analytics or lead records.
 
 ## Launch checks
